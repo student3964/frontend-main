@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Dashboard</title></head>
+<body>
+  <h1>Welcome, <%= username %>!</h1>
+  <p><a href="/tasks/new">+ Add task</a> | <a href="/logout">Logout</a></p>
+
+  <h2>Your Tasks</h2>
+  <% if (tasks.length === 0) { %>
+    <p>No tasks yet.</p>
+  <% } else { %>
+    <ul>
+    <% tasks.forEach(task => { %>
+      <li>
+        <strong><%= task.title %></strong> — <%= task.status %>
+        <form method="post" action="/tasks/<%= task.id %>/toggle" style="display:inline">
+          <button type="submit"><%= task.status === 'pending' ? 'Mark Done' : 'Mark Pending' %></button>
+        </form>
+        <form method="post" action="/tasks/<%= task.id %>/delete" style="display:inline">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    <% }) %>
+    </ul>
+  <% } %>
+</body>
+</html>
